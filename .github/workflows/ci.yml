@@ -42,3 +42,15 @@ jobs:
 
       - name: Tests ausführen
         run: npm test
+        
+      - name: Run tests with JUnit report
+        run: npx vitest run --reporter=default --reporter=junit --outputFile.junit=testergebnisse.xml
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testergebnisse-node-${{ matrix.node-version }}
+          path: testergebnisse.xml
+
+      
